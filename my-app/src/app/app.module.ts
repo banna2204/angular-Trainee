@@ -14,6 +14,9 @@ import { UserListComponent } from './components/user-list/user-list.component';
 import { DomAccessComponent } from './components/dom-access/dom-access.component';
 import { DomAccessChildComponent } from './components/dom-access-child/dom-access-child.component';
 import { LifeCycleComponent } from './components/life-cycle/life-cycle.component';
+import { HostListenerComponent } from './components/host-listener/host-listener.component';
+import { AttributeDirectiveComponent } from './components/attribute-directive/attribute-directive.component';
+import { HostDirectiveDirective } from './components/host-directive.directive';
 
 @NgModule({
   declarations: [
@@ -26,7 +29,10 @@ import { LifeCycleComponent } from './components/life-cycle/life-cycle.component
     UserListComponent,
     DomAccessComponent,
     DomAccessChildComponent,
-    LifeCycleComponent
+    LifeCycleComponent,
+    AttributeDirectiveComponent,
+    HostListenerComponent,
+    HostDirectiveDirective
   ],
   imports: [
     BrowserModule,
