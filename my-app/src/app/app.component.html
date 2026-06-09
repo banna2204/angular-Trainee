@@ -1,3 +1,4 @@
+
 {{ user }}
 
 
@@ -52,6 +53,16 @@
 
 <app-life-cycle [user]="user"></app-life-cycle> -->
 
-<app-attribute-directive></app-attribute-directive>
+<div class="gap">
+  <a [routerLink]="['/attribute']">Attribute</a>
+  <a [routerLink]="['/hostlistener']">Host Listener</a>
+  <a [routerLink]="['/user']">User</a>
+</div>
 
-<app-host-listener></app-host-listener>
+<hr>
+
+<router-outlet></router-outlet>
+<!-- <app-attribute-directive></app-attribute-directive> -->
+
+<!-- <app-host-listener></app-host-listener> -->
+

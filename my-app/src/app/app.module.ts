@@ -17,6 +17,9 @@ import { LifeCycleComponent } from './components/life-cycle/life-cycle.component
 import { HostListenerComponent } from './components/host-listener/host-listener.component';
 import { AttributeDirectiveComponent } from './components/attribute-directive/attribute-directive.component';
 import { HostDirectiveDirective } from './components/host-directive.directive';
+import { NotFoundComponent } from './components/not-found/not-found.component';
+import { UserRouteComponent } from './components/user-route/user-route.component';
+import { UserChildRouteComponent } from './components/user-child-route/user-child-route.component';
 
 @NgModule({
   declarations: [
@@ -32,7 +35,10 @@ import { HostDirectiveDirective } from './components/host-directive.directive';
     LifeCycleComponent,
     AttributeDirectiveComponent,
     HostListenerComponent,
-    HostDirectiveDirective
+    HostDirectiveDirective,
+    NotFoundComponent,
+    UserRouteComponent,
+    UserChildRouteComponent,
   ],
   imports: [
     BrowserModule,
