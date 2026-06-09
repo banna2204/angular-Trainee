@@ -1,3 +1,4 @@
+
 {{ user }}
 
 
@@ -19,3 +20,52 @@
 
 <app-child-component *ngIf="isVisible" [message]="message">
 </app-child-component>
+
+
+
+
+<!-- *ngFor(fruit of fruits){
+  <div>fruit</div>
+  } -->
+  
+
+  <br>
+  <br>
+<input  type="text"  (input)="handleInputFruit($event)">
+<!-- <button (click)="handleClickFruit()">filter</button> -->
+
+
+<div *ngFor="let fruit of newFruits">
+  {{fruit}}
+</div>
+
+
+<!-- <app-event-binding></app-event-binding>
+
+<app-parent-component></app-parent-component>
+
+<app-user-action></app-user-action>
+
+
+<app-dom-access></app-dom-access>
+
+<input type="text" [(ngModel)]="user" placeholder="enter name">
+
+<app-life-cycle [user]="user"></app-life-cycle> -->
+
+<div class="gap">
+  <a [routerLink]="['/attribute']">Attribute</a>
+  <a [routerLink]="['/hostlistener']">Host Listener</a>
+  <a [routerLink]="['/user']">User</a>
+  <a [routerLink]="['/static']">static data</a>
+  <a [routerLink]="['/dashboard']">Dashboard</a>
+  <a [routerLink]="['/fragment']">Fragment</a>
+</div>
+
+<hr>
+
+<router-outlet></router-outlet>
+<!-- <app-attribute-directive></app-attribute-directive> -->
+
+<!-- <app-host-listener></app-host-listener> -->
+
