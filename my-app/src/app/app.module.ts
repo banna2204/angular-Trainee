@@ -20,6 +20,10 @@ import { HostDirectiveDirective } from './components/host-directive.directive';
 import { NotFoundComponent } from './components/not-found/not-found.component';
 import { UserRouteComponent } from './components/user-route/user-route.component';
 import { UserChildRouteComponent } from './components/user-child-route/user-child-route.component';
+import { StaticRouteComponent } from './static-route/static-route.component';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { QueryParamsComponent } from './query-params/query-params.component';
+import { FragmentComponent } from './components/fragment/fragment.component';
 
 @NgModule({
   declarations: [
@@ -39,11 +43,15 @@ import { UserChildRouteComponent } from './components/user-child-route/user-chil
     NotFoundComponent,
     UserRouteComponent,
     UserChildRouteComponent,
+    StaticRouteComponent,
+    QueryParamsComponent,
+    FragmentComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    DashboardModule
   ],
   providers: [ProductServiceService],
   bootstrap: [AppComponent]

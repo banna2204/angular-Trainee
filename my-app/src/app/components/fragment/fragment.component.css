@@ -1,0 +1,13 @@
+.gap{
+  display: flex;
+  gap: 40px;
+}
+
+.text-font{
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}

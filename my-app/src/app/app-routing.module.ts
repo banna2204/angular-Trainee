@@ -6,6 +6,9 @@ import { AttributeDirectiveComponent } from './components/attribute-directive/at
 import { NotFoundComponent } from './components/not-found/not-found.component';
 import { UserRouteComponent } from './components/user-route/user-route.component';
 import { UserChildRouteComponent } from './components/user-child-route/user-child-route.component';
+import { StaticRouteComponent } from './static-route/static-route.component';
+import { QueryParamsComponent } from './query-params/query-params.component';
+import { FragmentComponent } from './components/fragment/fragment.component';
 
   const routes: Routes = [
     {
@@ -27,12 +30,36 @@ import { UserChildRouteComponent } from './components/user-child-route/user-chil
       path:'user/:id',component:UserChildRouteComponent
     },
     {
+      path:'static',component:StaticRouteComponent,
+      data:{
+        title:'pass static data through route',
+        desc:'angular 15 day module'
+      }
+    },
+    {
+      path:'query-params',
+      component:QueryParamsComponent
+    },
+    {
+      path:'fragment',
+      component:FragmentComponent
+    },
+    {
+    path: 'dashboard',
+    loadChildren: () =>
+      import('./dashboard/dashboard.module')
+        .then(m => m.DashboardModule)
+  },
+    {
       path:"**",component:NotFoundComponent
     },
   ]
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes,{
+    anchorScrolling:'enabled'
+    })
+  ],
   exports: [RouterModule]
 })
 
