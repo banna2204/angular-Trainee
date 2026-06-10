@@ -9,6 +9,9 @@ import { UserChildRouteComponent } from './components/user-child-route/user-chil
 import { StaticRouteComponent } from './static-route/static-route.component';
 import { QueryParamsComponent } from './query-params/query-params.component';
 import { FragmentComponent } from './components/fragment/fragment.component';
+import { TemplateFormComponent } from './components/template-form/template-form.component';
+import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
+import { ReactiveFormArrayComponent } from './components/reactive-form-array/reactive-form-array.component';
 
   const routes: Routes = [
     {
@@ -43,6 +46,18 @@ import { FragmentComponent } from './components/fragment/fragment.component';
     {
       path:'fragment',
       component:FragmentComponent
+    },
+    {
+      path:'form',
+      component:TemplateFormComponent
+    },
+    {
+      path:'reactive-form',
+      component:ReactiveFormComponent
+    },
+    {
+      path:'form-array',
+      component:ReactiveFormArrayComponent
     },
     {
     path: 'dashboard',

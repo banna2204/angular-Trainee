@@ -4,7 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ChildComponentComponent } from './components/child-component/child-component.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProductServiceService } from './productService/product.service.service';
 import { EventBindingComponent } from './components/event-binding/event-binding.component';
 import { ParentComponentComponent } from './components/parent-component/parent-component.component';
@@ -24,6 +24,9 @@ import { StaticRouteComponent } from './static-route/static-route.component';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { QueryParamsComponent } from './query-params/query-params.component';
 import { FragmentComponent } from './components/fragment/fragment.component';
+import { TemplateFormComponent } from './components/template-form/template-form.component';
+import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
+import { ReactiveFormArrayComponent } from './components/reactive-form-array/reactive-form-array.component';
 
 @NgModule({
   declarations: [
@@ -46,12 +49,16 @@ import { FragmentComponent } from './components/fragment/fragment.component';
     StaticRouteComponent,
     QueryParamsComponent,
     FragmentComponent,
+    TemplateFormComponent,
+    ReactiveFormComponent,
+    ReactiveFormArrayComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    DashboardModule
+    DashboardModule,
+    ReactiveFormsModule
   ],
   providers: [ProductServiceService],
   bootstrap: [AppComponent]

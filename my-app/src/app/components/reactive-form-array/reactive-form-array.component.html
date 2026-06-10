@@ -1,0 +1,52 @@
+<p>reactive-form-array works!</p>
+
+<form
+[formGroup]="employeeForm"
+(ngSubmit)="onSubmit()">
+
+<input
+formControlName="name"
+placeholder="Enter Name">
+
+<br><br>
+
+<div formArrayName="skills">
+
+  <div
+  *ngFor="let skill of skills.controls; let i=index">
+
+    <input
+    [formControlName]="i"
+    placeholder="Skill">
+
+    <button
+    type="button"
+    (click)="removeSkill(i)">
+
+      Remove
+
+    </button>
+
+  </div>
+
+</div>
+
+<br>
+
+<button
+type="button"
+(click)="addSkill()">
+
+Add Skill
+
+</button>
+
+<br><br>
+
+<button type="submit">
+
+Submit
+
+</button>
+
+</form>
