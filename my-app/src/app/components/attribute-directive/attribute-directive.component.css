@@ -1,0 +1,23 @@
+.success{
+  color: green;
+  font-size: large;
+}
+
+.error{
+  color: red;
+  font-size: medium;
+}
+
+.bg-color{
+  background-color: cadetblue;
+}
+
+.dark-theme{
+  background-color: black;
+  color: white;
+}
+
+.light-theme{
+  background-color: #fff;
+  color: black;
+}

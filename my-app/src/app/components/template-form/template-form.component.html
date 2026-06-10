@@ -1,0 +1,102 @@
+<p>template-form works!</p>
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+
+  <div>
+    <label>Name</label>
+    <input type="text" name="name" required minlength="3" maxlength="20" [(ngModel)]="user.name"
+      #nameField="ngModel">
+
+    <div *ngIf="nameField.touched && nameField.invalid">
+
+      <small *ngIf="nameField.errors?.['required']">
+        Name is required
+      </small>
+
+      <small *ngIf="nameField.errors?.['minlength']">
+        Minimum 3 characters required
+      </small>
+
+    </div>
+  </div>
+  <br>
+
+  <div>
+    <label>Email</label>
+
+    <input type="email" name="email" required email [(ngModel)]="user.email"
+      #emailField="ngModel">
+
+    <div *ngIf="emailField.touched && emailField.invalid">
+
+      <small *ngIf="emailField.errors?.['required']">
+        Email is required
+      </small>
+
+      <small *ngIf="emailField.errors?.['email']">
+        Invalid email format
+      </small>
+
+    </div>
+  </div>
+  <br>
+
+  <div>
+    <label>Phone Number</label>
+
+    <input type="text" name="phone" required pattern="^[0-9]{10}$" [(ngModel)]="user.phone"
+      #phoneField="ngModel">
+
+    <div *ngIf="phoneField.touched && phoneField.invalid">
+
+      <small *ngIf="phoneField.errors?.['required']">
+        Phone number is required
+      </small>
+
+      <small *ngIf="phoneField.errors?.['pattern']">
+        Enter valid 10 digit phone number
+      </small>
+
+    </div>
+  </div>
+  <br>
+
+  <div>
+    <label>Country</label>
+
+    <select name="country" required
+      [(ngModel)]="user.country"
+      #countryField="ngModel">
+
+      <option value="">
+        Select Country
+      </option>
+
+      <option *ngFor="let country of countries" [value]="country">
+        {{country}}
+      </option>
+    </select>
+
+    <div *ngIf="countryField.touched && countryField.invalid">
+      <small *ngIf="countryField.errors?.['required']">
+        Please select a country
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <button type="submit" [disabled]="myForm.invalid">
+    Submit
+  </button>
+  &nbsp;
+
+  <!-- Reset -->
+
+  <button type="button" (click)="resetForm(myForm)">
+    Reset
+  </button>
+
+  <hr>
+  <h3>Form Value</h3>
+  <pre>{{myForm.value | json}}</pre>
+</form>
