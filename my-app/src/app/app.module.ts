@@ -27,6 +27,10 @@ import { FragmentComponent } from './components/fragment/fragment.component';
 import { TemplateFormComponent } from './components/template-form/template-form.component';
 import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
 import { ReactiveFormArrayComponent } from './components/reactive-form-array/reactive-form-array.component';
+import { HttpApiComponent } from './components/http-api/http-api.component';
+import { HttpClientModule } from '@angular/common/http';
+import { GuardModule } from './guard/guard.module';
+
 
 @NgModule({
   declarations: [
@@ -52,13 +56,16 @@ import { ReactiveFormArrayComponent } from './components/reactive-form-array/rea
     TemplateFormComponent,
     ReactiveFormComponent,
     ReactiveFormArrayComponent,
+    HttpApiComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     DashboardModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule,
+    GuardModule
   ],
   providers: [ProductServiceService],
   bootstrap: [AppComponent]

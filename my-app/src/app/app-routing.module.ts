@@ -65,9 +65,15 @@ import { ReactiveFormArrayComponent } from './components/reactive-form-array/rea
       import('./dashboard/dashboard.module')
         .then(m => m.DashboardModule)
   },
-    {
-      path:"**",component:NotFoundComponent
-    },
+  {
+    path: 'guard',
+    loadChildren: () =>
+      import('./guard/guard.module')
+        .then(m => m.GuardModule)
+  },
+  {
+    path:"**",component:NotFoundComponent
+  },
   ]
 
 @NgModule({

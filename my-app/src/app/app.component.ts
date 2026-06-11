@@ -8,7 +8,9 @@ import { ProductServiceService } from './productService/product.service.service'
 })
 export class AppComponent {
 
-  constructor(private ProductService:ProductServiceService){}
+  constructor(private ProductService:ProductServiceService){
+    localStorage.setItem("isLoggedIn","false");
+  }
 
   title = 'my-app';
   products:{}[]=[];
