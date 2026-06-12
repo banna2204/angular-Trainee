@@ -1,0 +1,7 @@
+<p>user-route works!</p>
+<div>
+  <h2>Users</h2>
+  <ul *ngFor="let user of users">
+    <li [routerLink]="['/user',user.id]">{{user.name}}</li>
+  </ul>
+</div>

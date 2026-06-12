@@ -1,0 +1,8 @@
+<p>http-api works!</p>
+<div *ngFor="let user of users">
+  <p>{{ user.name }} - {{ user.email }}</p>
+</div>
+
+<input type="text" [(ngModel)]="newUser.name" placeholder="Name">
+<input type="text" [(ngModel)]="newUser.email" placeholder="Email">
+<button (click)="addUser()">Add User</button>
