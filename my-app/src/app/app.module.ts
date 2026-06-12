@@ -56,7 +56,7 @@ import { GuardModule } from './guard/guard.module';
     TemplateFormComponent,
     ReactiveFormComponent,
     ReactiveFormArrayComponent,
-    HttpApiComponent,
+    HttpApiComponent
   ],
   imports: [
     BrowserModule,

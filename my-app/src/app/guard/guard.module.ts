@@ -7,6 +7,8 @@ import { ContactusComponent } from './contactus/contactus.component';
 import { AboutusComponent } from './aboutus/aboutus.component';
 import { FormComponent } from './form/form.component';
 import { FormsModule } from '@angular/forms';
+import { ContactDetailComponent } from './contact-detail/contact-detail.component';
+import { ContactFormComponent } from './contact-form/contact-form.component';
 
 
 @NgModule({
@@ -14,7 +16,9 @@ import { FormsModule } from '@angular/forms';
     LoginComponent,
     ContactusComponent,
     AboutusComponent,
-    FormComponent
+    FormComponent,
+    ContactDetailComponent,
+    ContactFormComponent
   ],
   imports: [
     CommonModule,
