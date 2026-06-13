@@ -1,0 +1,67 @@
+<p>reactive-form works!</p>
+<form class="form"
+[formGroup]="registrationForm"
+(ngSubmit)="onSubmit()">
+
+<input
+type="text"
+formControlName="name">
+
+<div
+*ngIf="registrationForm.get('name')?.touched &&
+       registrationForm.get('name')?.errors?.['required']">
+
+Name Required
+</div>
+
+<input
+type="email"
+formControlName="email">
+
+<div
+*ngIf="registrationForm.get('email')?.errors?.['email']">
+
+Invalid Email
+
+</div>
+
+<input
+type="text"
+formControlName="phone">
+
+<div
+*ngIf="registrationForm.get('phone')?.errors?.['pattern']">
+
+Invalid Phone Number
+
+</div>
+
+<select formControlName="country">
+
+<option value="">
+Select Country
+</option>
+
+<option value="India">
+India
+</option>
+
+<option value="USA">
+USA
+</option>
+
+</select>
+
+<button
+type="submit"
+[disabled]="registrationForm.invalid">
+
+Submit
+
+</button>
+
+<button type="button" (click)="onReset()">reset</button>
+
+<button type="button" (click)="setValue()">set value</button>
+
+</form>

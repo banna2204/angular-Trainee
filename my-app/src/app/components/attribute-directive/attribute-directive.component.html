@@ -1,0 +1,26 @@
+<p>attribute-directive works!</p>
+  <div [ngStyle]="{'color':'red'}">hello</div>
+
+  <ul *ngFor="let person of people">
+    <li [ngStyle]="{'color':getColor(person.country)}">{{person.country}}</li>
+  </ul>
+
+
+  <div [ngStyle]="{'color':isError?'red':'green'}">shubham singh panwar</div>
+  <button (click)="changeColor()">change isError condition</button>
+
+
+  <!-- ngClass -->
+
+  <div [ngClass]="'success'">ngClass Example</div>
+
+  <div [ngClass]="['success','bg-color']">hello</div>
+
+  <div [ngClass]="isError?'error':'success'">conditional classes</div>
+
+  <div [ngClass]="
+  {'dark-theme':isDark,
+    'light-theme':!isDark
+  }">Light and Dark</div>
+
+  <button (click)="toggleDark()">toggle isDark</button>
