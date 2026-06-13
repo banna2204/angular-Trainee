@@ -30,6 +30,7 @@ import { ReactiveFormArrayComponent } from './components/reactive-form-array/rea
 import { HttpApiComponent } from './components/http-api/http-api.component';
 import { HttpClientModule } from '@angular/common/http';
 import { GuardModule } from './guard/guard.module';
+import { SubjectModule } from './subject/subject.module';
 
 
 @NgModule({
@@ -56,7 +57,7 @@ import { GuardModule } from './guard/guard.module';
     TemplateFormComponent,
     ReactiveFormComponent,
     ReactiveFormArrayComponent,
-    HttpApiComponent
+    HttpApiComponent,
   ],
   imports: [
     BrowserModule,
@@ -65,7 +66,8 @@ import { GuardModule } from './guard/guard.module';
     DashboardModule,
     ReactiveFormsModule,
     HttpClientModule,
-    GuardModule
+    GuardModule,
+    SubjectModule
   ],
   providers: [ProductServiceService],
   bootstrap: [AppComponent]

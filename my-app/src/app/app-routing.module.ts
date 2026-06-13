@@ -72,6 +72,12 @@ import { ReactiveFormArrayComponent } from './components/reactive-form-array/rea
         .then(m => m.GuardModule)
   },
   {
+    path:'subject',
+    loadChildren: () =>
+      import('./subject/subject.module')
+        .then(m => m.SubjectModule)
+  },
+  {
     path:"**",component:NotFoundComponent
   },
   ]
