@@ -10,6 +10,7 @@ export class SubjectServiceService {
   constructor() { }
 
   private onDataPassSource = new Subject<string>();
+   isLoadingSource = new BehaviorSubject<boolean>(false);
   private onROleChangeSource = new BehaviorSubject<string>('User');
   private onThemeChangeSource = new BehaviorSubject<string>('Light');
 

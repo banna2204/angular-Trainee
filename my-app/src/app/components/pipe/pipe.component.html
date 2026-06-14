@@ -1,0 +1,21 @@
+<p>pipe works!</p>
+
+
+{{'shubham' | uppercase}}
+
+{{'SHUBHAM' | lowercase}}
+
+{{today | date:'dd/MM/yyyy'}}
+
+{{500 | currency:"INR"}}
+
+{{0.75 | percent}}
+
+{{name | uppercase | slice:5:8}}
+<br>
+
+{{employee | json }}
+<br>
+<div *ngFor="let user of employee">
+  {{user.name | customPipe:user.gender}}- {{user.gender}}
+</div>

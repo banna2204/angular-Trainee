@@ -28,9 +28,12 @@ import { TemplateFormComponent } from './components/template-form/template-form.
 import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
 import { ReactiveFormArrayComponent } from './components/reactive-form-array/reactive-form-array.component';
 import { HttpApiComponent } from './components/http-api/http-api.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { GuardModule } from './guard/guard.module';
 import { SubjectModule } from './subject/subject.module';
+import { LoaderInterceptor } from './interceptors/loader.interceptor';
+import { PipeComponent } from './components/pipe/pipe.component';
+import { CustomPipePipe } from './components/custom-pipe.pipe';
 
 
 @NgModule({
@@ -58,6 +61,8 @@ import { SubjectModule } from './subject/subject.module';
     ReactiveFormComponent,
     ReactiveFormArrayComponent,
     HttpApiComponent,
+    PipeComponent,
+    CustomPipePipe,
   ],
   imports: [
     BrowserModule,
@@ -69,7 +74,13 @@ import { SubjectModule } from './subject/subject.module';
     GuardModule,
     SubjectModule
   ],
-  providers: [ProductServiceService],
+  providers: [ProductServiceService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: LoaderInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

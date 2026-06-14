@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { UserApiService } from 'src/app/user-api/user-api.service';
 import {User} from 'src/app/user-api/user';
+import { SubjectServiceService } from 'src/app/subject/subject-service.service';
 
 @Component({
   selector: 'app-http-api',
@@ -8,18 +9,24 @@ import {User} from 'src/app/user-api/user';
   styleUrls: ['./http-api.component.css']
 })
 export class HttpApiComponent {
-  constructor(private userApiService: UserApiService) { }
+  constructor(private userApiService: UserApiService,private loaderService: SubjectServiceService) { }
 
   users: User[] = [];
+  loading: boolean = false;
 
   ngOnInit() {
+   
+    this.loaderService.isLoadingSource.subscribe(isLoading => {
+      this.loading = isLoading;
+    });
+
     this.getUsers();
   }
 
   newUser: User = {
     id: 0,
     name: '',
-    email: ''
+    email: '',
   };
 
   addUser() {
