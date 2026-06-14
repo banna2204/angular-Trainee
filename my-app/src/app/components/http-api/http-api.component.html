@@ -1,0 +1,14 @@
+<p>http-api works!</p>
+
+<div [ngClass]="'font'" *ngIf="loading">
+  Loading...
+</div>
+<div *ngIf="!loading">
+  <div *ngFor="let user of users">
+    <p>{{ user.name }} - {{ user.email }} </p>
+  </div>
+</div>
+
+<input type="text" [(ngModel)]="newUser.name" placeholder="Name">
+<input type="text" [(ngModel)]="newUser.email" placeholder="Email">
+<button (click)="addUser()">Add User</button>

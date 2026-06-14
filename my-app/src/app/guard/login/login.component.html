@@ -1,0 +1,14 @@
+<p>login page!</p>
+<table>
+  <tr>
+    <td>username</td>
+    <td><input type="text" name="username" #username></td>
+  </tr>
+  <tr>
+    <td>password</td>
+    <td><input type="password" name="password" #password></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td><button (click)="onLogin(username.value, password.value)">Login</button></td>
+</table>
