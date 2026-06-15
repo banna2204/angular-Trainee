@@ -1,0 +1,12 @@
+<p>login works!</p>
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <input type="email" formControlName="email" placeholder="Enter email" >
+    
+    <input type="text" formControlName="password" placeholder="Enter password">
+  
+    <button [disabled]="loginForm.invalid">Submit</button>
+</form>
+<br>
+<div>You'r not registered?<a routerLink="/registration">registration</a></div>
