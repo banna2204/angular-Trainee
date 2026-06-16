@@ -1,24 +1,44 @@
-<p>registration works!</p>
-<form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
-    <input type="text" formControlName="name"  placeholder="Enter name">
-    <div *ngIf="registrationForm.get('name')?.touched">
-        <small class="error" *ngIf="registrationForm.get('name')?.errors?.['required']">Name is required</small>
-    </div>
+<div class="flex">
+    <p>Registration Form</p>
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="example-form">
 
-    <input type="email" formControlName="email" placeholder="Enter email" >
-    <div *ngIf="registrationForm.get('email')?.touched">
-        <small class="error" *ngIf="registrationForm.get('email')?.errors?.['required']">Email is required</small>
-        <small class="error" *ngIf="registrationForm.get('email')?.errors?.['email']">Email is Invalid</small>
-    </div>
-    <input type="text" formControlName="password" placeholder="Enter password">
-    <div *ngIf="registrationForm.get('password')?.touched">
-        <small class="error" *ngIf="registrationForm.get('password')?.errors?.['minlength']">Password must be 6 digit</small>
-        <small class="error" *ngIf="registrationForm.get('password')?.errors?.['required']">Password is required</small>
-    </div>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput type="text" formControlName="name" placeholder="Enter name">
+            <div *ngIf="registrationForm.get('name')?.touched">
+                <mat-error class="error" *ngIf="registrationForm.get('name')?.errors?.['required']">Name is
+                    required</mat-error>
+            </div>
+        </mat-form-field>
 
-    <button [disabled]="registrationForm.invalid">Submit</button>
-</form>
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input type="email" formControlName="email" matInput placeholder="Enter email">
+            <div *ngIf="registrationForm.get('email')?.touched">
+                <mat-error class="error" *ngIf="registrationForm.get('email')?.errors?.['required']">Email is
+                    required</mat-error>
+                <mat-error class="error" *ngIf="registrationForm.get('email')?.errors?.['email']">Email is
+                    Invalid</mat-error>
+            </div>
+        </mat-form-field>
 
-<br>
 
-<div>Already registered?<a routerLink="/login">Login</a></div>
+        <mat-form-field>
+            <mat-label>password</mat-label>
+            <input matInput type="text" formControlName="password">
+
+            <div *ngIf="registrationForm.get('password')?.touched">
+                <mat-error class="error" *ngIf="registrationForm.get('password')?.errors?.['minlength']">Must be 6
+                    digit</mat-error>
+                <mat-error class="error" *ngIf="registrationForm.get('password')?.errors?.['required']">Password is
+                    required</mat-error>
+            </div>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" [disabled]="registrationForm.invalid">Submit</button>
+    </form>
+
+    <br>
+
+    <div class="already-register-gap">Already registered?<a routerLink="/login">Login</a></div>
+</div>

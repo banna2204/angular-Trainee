@@ -1,12 +1,21 @@
-<p>login works!</p>
+<div class="flex">
+    <p class="flex">login Form</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="example-form">
 
-<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input type="email" matInput formControlName="email" placeholder="Enter email">
+        </mat-form-field>
 
-    <input type="email" formControlName="email" placeholder="Enter email" >
-    
-    <input type="text" formControlName="password" placeholder="Enter password">
-  
-    <button [disabled]="loginForm.invalid">Submit</button>
-</form>
-<br>
-<div>You'r not registered?<a routerLink="/registration">registration</a></div>
+        <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input type="text" matInput formControlName="password" placeholder="Enter password">
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit">Submit</button>
+
+    </form>
+    <br>
+    <div>You'r not registered?<a routerLink="/registration">registration</a></div>
+
+</div>

@@ -8,22 +8,21 @@ import { Router } from '@angular/router';
 })
 export class HomeComponent {
 
-  constructor(private router : Router){}
+  constructor(private router: Router) { }
 
-  onLogout(){
+  onLogout() {
     localStorage.removeItem('loggedIn');
     this.router.navigate(['/'])
   }
 
-  // isexit:boolean=false;
+  users: any[] = [];
+  dataSource!: any;
+  displayedColumns: string[] = ['name', 'email', 'password'];
 
-  // exit():boolean{
-  //   if(this.isexit){
-      
-  //   }
+  ngOnInit() {
+    this.users = JSON.parse(localStorage.getItem('users') || '[]');
+    this.dataSource = this.users;
+  }
 
-  //   alert('hello');
-  // }
-
-  
+  isLoggedIn = localStorage.getItem('loggedIn')
 }

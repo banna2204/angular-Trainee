@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./registration.component.css']
 })
 export class RegistrationComponent {
-  constructor(private route : Router){}
+  constructor(private route: Router) { }
 
   registrationForm = new FormGroup({
     name: new FormControl(
@@ -17,14 +17,14 @@ export class RegistrationComponent {
         Validators.required
       ]
     ),
-    email:new FormControl(
+    email: new FormControl(
       '',
       [
         Validators.required,
         Validators.email
       ]
     ),
-    password:new FormControl(
+    password: new FormControl(
       '',
       [
         Validators.required,
@@ -33,21 +33,20 @@ export class RegistrationComponent {
     )
   })
 
-  onSubmit(){
+  onSubmit() {
     let user = this.registrationForm.value;
 
     let users = JSON.parse(localStorage.getItem('users') || '[]');
 
-    let exists = users.some((u:any)=>u.email === user.email)
-    if(exists){
+    let exists = users.some((u: any) => u.email === user.email)
+    if (exists) {
       alert('User already exists!!');
-      return ;
+      return;
     }
     users.push(user);
-    localStorage.setItem('users',JSON.stringify(users))
+    localStorage.setItem('users', JSON.stringify(users))
 
-     localStorage.setItem('loggedIn','true');
-      this.route.navigate(['/home'])
+    this.route.navigate(['/login'])
   }
 
 }

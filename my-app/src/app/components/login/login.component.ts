@@ -9,29 +9,29 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
 
-  constructor(private route : Router){}
+  constructor(private route: Router) { }
 
- loginForm = new FormGroup({
-     email:new FormControl(''),
-     password:new FormControl('',)
-   })
- 
-   onSubmit(){
+  loginForm = new FormGroup({
+    email: new FormControl(''),
+    password: new FormControl('',)
+  })
+
+  onSubmit() {
     let user = this.loginForm.value;
 
     let users = JSON.parse(localStorage.getItem('users') || '[]');
 
-    let emailExist = users.some((u:any)=>u.email === user.email);
-    if(!emailExist){
+    let emailExist = users.some((u: any) => u.email === user.email);
+    if (!emailExist) {
       alert('Invalid email!!')
-       return;
+      return;
     }
-    let password = users.some((u:any)=>u.password === user.password);
-    if(!password){
+    let password = users.some((u: any) => u.password === user.password);
+    if (!password) {
       alert('Invalid password!!');
       return;
     }
-      localStorage.setItem('loggedIn','true');
-      this.route.navigate(['/home'])
-   }
+    localStorage.setItem('loggedIn', 'true');
+    this.route.navigate(['/home'])
+  }
 }
