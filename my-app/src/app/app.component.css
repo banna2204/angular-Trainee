@@ -1,0 +1,11 @@
+.gap {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-evenly;
+    color: blue;
+    font-size: small;
+}

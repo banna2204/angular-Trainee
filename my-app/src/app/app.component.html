@@ -1,7 +1,7 @@
-{{ user }}
+<!-- {{ user }} -->
 
 
-<img width="100" [src]="imageUrl" />
+<!-- <img width="100" [src]="imageUrl" />
 
 <button (click)="handleClick()" [disabled]="isValid">save</button>
 
@@ -18,4 +18,15 @@
 </button>
 
 <app-child-component *ngIf="isVisible" [message]="message">
-</app-child-component>
+</app-child-component> -->
+
+
+<mat-toolbar class="navbar" [ngStyle]="{'color':isLoggedIn?'green':'red'}">
+  <button routerLink="home" mat-button>Home</button>
+  <div *ngIf="!isLoggedIn">
+    <button routerLink="login" mat-button>Login</button>
+    <button routerLink="registration" mat-button>Registration</button>
+  </div>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

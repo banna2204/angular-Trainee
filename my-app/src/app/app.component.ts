@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { ProductServiceService } from './productService/product.service.service';
 
 @Component({
@@ -8,16 +8,16 @@ import { ProductServiceService } from './productService/product.service.service'
 })
 export class AppComponent {
 
-  constructor(private ProductService:ProductServiceService){}
+  constructor(private ProductService: ProductServiceService) { }
 
   title = 'my-app';
-  products:{}[]=[];
+  products: {}[] = [];
 
   user: string = 'shubham';
 
   name: string = 'gopal';
 
-  message:string='this message comes from parent'
+  message: string = 'this message comes from parent'
 
   imageUrl: string =
     'https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png';
@@ -37,15 +37,18 @@ export class AppComponent {
     this.user = inputElement.value;
   }
 
-  ngOnInit(){
-    this.products = this.ProductService.getProduct();
-    console.log(this.products);
-  }
+  // ngOnInit(){
+  //   this.products = this.ProductService.getProduct();
+  // }
 
-  isVisible:boolean = false; 
+  isVisible: boolean = false;
 
   toggleChild() {
     this.isVisible = !this.isVisible;
   }
 
+  isLoggedIn: string | null = '';
+  ngDoCheck() {
+    this.isLoggedIn = localStorage.getItem('loggedIn')
+  }
 }
